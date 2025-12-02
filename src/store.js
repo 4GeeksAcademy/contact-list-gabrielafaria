@@ -1,32 +1,33 @@
 export const initialStore=()=>{
   return{
-    message: null,
-    todos: [
-      {
-        id: 1,
-        title: "Make the bed",
-        background: null,
-      },
-      {
-        id: 2,
-        title: "Do my homework",
-        background: null,
-      }
-    ]
+    baseURL: "https://playground.4geeks.com/contact",
+    contacts:[], //Full list of contacts
+    selectedContact: { //Contact being edited
+        id: "",
+        name: "",
+        phone: "",
+        email: "",
+        address: ""
+    }
+
   }
 }
 
 export default function storeReducer(store, action = {}) {
   switch(action.type){
-    case 'add_task':
-
-      const { id,  color } = action.payload
-
-      return {
+    //Load/Update list of contacts
+    case 'set-contacts':
+      return{
         ...store,
-        todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
-      };
+        contacts: action.payload
+      }
+    //Select contact to edit
+    case 'select-contact':
+      return{
+        ...store,
+        selectedContact: action.payload
+      }
     default:
       throw Error('Unknown action.');
-  }    
+  }
 }
